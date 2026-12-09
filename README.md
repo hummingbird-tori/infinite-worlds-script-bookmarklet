@@ -56,11 +56,12 @@ javascript:(function(){const s=document.createElement('script');s.src='https://r
 Want to host your own library of preset worlds and scripts? Feel free to fork this repository:
 
 1. **Fork this repo** to your own GitHub account.
-2. Open `loader.js` and update the `REPO_API_URL` constant near the top of the file to point to your GitHub username and repository:
+2. Open `loader.js` and update the `REPO_OWNER` and `REPO_NAME` constants near the top of the file to match your GitHub username and repository name:
 
 ```javascript
-const REPO_API_URL = "[https://api.github.com/repos/YOUR-USERNAME/YOUR-REPO-NAME/contents/script-jsons](https://api.github.com/repos/YOUR-USERNAME/YOUR-REPO-NAME/contents/script-jsons)";
-
+const REPO_OWNER = "YOUR-USERNAME";
+const REPO_NAME = "YOUR-REPO-NAME";
+const DEFAULT_BRANCH = "main";
 ```
 
 3. Add your own `.json` world files into the `/script-jsons` folder.
@@ -68,7 +69,13 @@ const REPO_API_URL = "[https://api.github.com/repos/YOUR-USERNAME/YOUR-REPO-NAME
 
 ```javascript
 javascript:(function(){const s=document.createElement('script');s.src='[https://raw.githack.com/YOUR-USERNAME/YOUR-REPO-NAME/main/loader.js';document.head.appendChild(s](https://raw.githack.com/YOUR-USERNAME/YOUR-REPO-NAME/main/loader.js';document.head.appendChild(s));})();
+```
 
+### Testing a Specific Branch
+To test changes on a feature branch before merging to `main`, replace `main` in the bookmarklet URL with your branch name. `loader.js` will automatically detect the branch from the script path and load presets from that branch's `/script-jsons` folder:
+
+```javascript
+javascript:(function(){const b='YOUR-BRANCH-NAME';const s=document.createElement('script');s.src='[https://raw.githack.com/YOUR-USERNAME/YOUR-REPO-NAME/'+encodeURIComponent(b)+'/loader.js?t='+Date.now();document.head.appendChild(s](https://raw.githack.com/YOUR-USERNAME/YOUR-REPO-NAME/'+encodeURIComponent(b)+'/loader.js?t='+Date.now();document.head.appendChild(s));})();
 ```
 
 > **Note on Update Propagation:** Due to CDN caching behavior via `raw.githack.com`, updates pushed to your repository may not always appear instantaneously. While the exact propagation timing can vary, updates have been observed to populate straight to the active bookmark without requiring a page refresh once the cache clears or fetches successfully.
