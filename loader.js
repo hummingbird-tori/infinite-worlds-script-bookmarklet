@@ -2,8 +2,27 @@
     if (document.getElementById('iw-modal')) return;
 
     // --- CONFIGURATION & VERSION ---
-    const SCRIPT_VERSION = "v4.3";
-    const REPO_API_URL = "https://api.github.com/repos/hummingbird-tori/infinite-worlds-script-bookmarklet/contents/script-jsons";
+    const SCRIPT_VERSION = "v4.4";
+    const REPO_OWNER = "hummingbird-tori";
+    const REPO_NAME = "infinite-worlds-script-bookmarklet";
+    const DEFAULT_BRANCH = "main";
+
+    const ACTIVE_BRANCH = (() => {
+        const scripts = Array.from(document.querySelectorAll('script[src]')).reverse();
+        const loader = document.currentScript || scripts.find(el => el.src.includes('loader.js'));
+        if (!loader) return DEFAULT_BRANCH;
+        try {
+            const url = new URL(loader.src);
+            const param = url.searchParams.get('branch');
+            if (param) return param;
+            const match = url.pathname.match(new RegExp(`/${REPO_NAME}/([^/]+)/loader\\.js$`));
+            return match ? decodeURIComponent(match[1]) : DEFAULT_BRANCH;
+        } catch (_) {
+            return DEFAULT_BRANCH;
+        }
+    })();
+
+    const REPO_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/script-jsons?ref=${encodeURIComponent(ACTIVE_BRANCH)}`;
 
     // --- SUPPORTED ARRAYS LIST ---
     const SUPPORTED_ARRAYS = ['skills', 'possibleCharacters', 'NPCs', 'loreBookEntries', 'instructionBlocks', 'triggerEvents', 'trackedItems'];
