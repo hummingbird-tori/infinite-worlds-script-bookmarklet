@@ -2,7 +2,7 @@
     if (document.getElementById('iw-modal')) return;
 
     // --- CONFIGURATION & VERSION ---
-    const SCRIPT_VERSION = "v4.6 - Branch image-gallery-tab";
+    const SCRIPT_VERSION = "Branch image-gallery-tab - V2";
     const REPO_OWNER = "hummingbird-tori";
     const REPO_NAME = "infinite-worlds-script-bookmarklet";
     const DEFAULT_BRANCH = "image-gallery-tab";
@@ -553,7 +553,7 @@
                 </div>
                 <p style="margin:0;font-size:11px;color:${t.subtext};">Click any thumbnail or <b>Full View</b> to open the full-size lightbox, select the active image index, or delete entries safely.</p>
             </div>
-            <div id="iw-img-output" style="background:${t.card};border:1px solid ${t.border};border-radius:6px;padding:8px;max-height:360px;overflow-y:auto;font-size:11px;color:${t.text};">
+            <div id="iw-img-output" style="background:${t.card};border:1px solid ${t.border};border-radius:6px;padding:8px;flex:1;min-height:0;overflow-y:auto;font-size:11px;color:${t.text};">
                 <em>Click "Load Image Resources" to inspect world preview and character portraits.</em>
             </div>
         `;
@@ -594,7 +594,7 @@
             }
 
             const gallery = document.createElement('div');
-            gallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;';
+            gallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;';
 
             slots.forEach((slot, i) => {
                 const isSelected = i === activeIdx;
@@ -624,7 +624,7 @@
 
                 const thumbWrap = document.createElement('div');
                 thumbWrap.title = 'Click to open full-size lightbox';
-                thumbWrap.style.cssText = `position:relative;width:100%;height:104px;background:${t.surface};border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid ${t.border};cursor:zoom-in;`;
+                thumbWrap.style.cssText = `position:relative;width:100%;height:132px;background:${t.surface};border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid ${t.border};cursor:zoom-in;`;
                 thumbWrap.onclick = () => openImageLightbox(label, slots, i);
 
                 if (displaySrc) {
