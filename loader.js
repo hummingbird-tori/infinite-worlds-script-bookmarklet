@@ -2,7 +2,7 @@
     if (document.getElementById('iw-modal')) return;
 
     // --- CONFIGURATION & VERSION ---
-    const SCRIPT_VERSION = "v4.4";
+    const SCRIPT_VERSION = "v4.5";
     const REPO_OWNER = "hummingbird-tori";
     const REPO_NAME = "infinite-worlds-script-bookmarklet";
     const DEFAULT_BRANCH = "main";
